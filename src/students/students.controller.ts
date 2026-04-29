@@ -8,16 +8,14 @@ import {
   Delete,
 } from '@nestjs/common';
 import { StudentsService } from './students.service';
-import { CreateStudentDto } from './dto/create-student.dto';
-import { UpdateStudentDto } from './dto/update-student.dto';
 
 @Controller('students')
 export class StudentsController {
   constructor(private readonly studentsService: StudentsService) {}
 
   @Post()
-  create(@Body() dto: CreateStudentDto) {
-    return this.studentsService.create(dto);
+  create(@Body() body: any) {
+    return this.studentsService.create(body);
   }
 
   @Get()
@@ -31,8 +29,8 @@ export class StudentsController {
   }
 
   @Patch(':id')
-  update(@Param('id') id: string, @Body() dto: UpdateStudentDto) {
-    return this.studentsService.update(+id, dto);
+  update(@Param('id') id: string, @Body() body: any) {
+    return this.studentsService.update(+id, body);
   }
 
   @Delete(':id')

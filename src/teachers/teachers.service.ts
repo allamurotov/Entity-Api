@@ -1,17 +1,15 @@
 import { Injectable } from '@nestjs/common';
-import { CreateTeacherDto } from './dto/create-teacher.dto';
-import { UpdateTeacherDto } from './dto/update-teacher.dto';
-import { Teacher } from './entities/teacher.entity';
 
 @Injectable()
 export class TeachersService {
-  private teachers: Teacher[] = [];
+  private teachers: any[] = [];
 
-  create(dto: CreateTeacherDto) {
-    const newTeacher: Teacher = {
+  create(body: any) {
+    const newTeacher = {
       id: Date.now(),
-      ...dto,
+      ...body,
     };
+
     this.teachers.push(newTeacher);
     return newTeacher;
   }
@@ -21,18 +19,22 @@ export class TeachersService {
   }
 
   findOne(id: number) {
-    return this.teachers.find((t) => t.id === id);
+    return this.teachers.find((teacher) => teacher.id === id);
   }
 
-  update(id: number, dto: UpdateTeacherDto) {
-    const teacher = this.teachers.find((t) => t.id === id);
-    if (!teacher) return null;
-    Object.assign(teacher, dto);
+  update(id: number, body: any) {
+    const teacher = this.teachers.find((teacher) => teacher.id === id);
+
+    if (!teacher) {
+      return { message: 'Teacher not found' };
+    }
+
+    Object.assign(teacher, body);
     return teacher;
   }
 
   remove(id: number) {
-    this.teachers = this.teachers.filter((t) => t.id !== id);
-    return { deleted: true };
+    this.teachers = this.teachers.filter((teacher) => teacher.id !== id);
+    return { message: 'Teacher deleted' };
   }
 }
